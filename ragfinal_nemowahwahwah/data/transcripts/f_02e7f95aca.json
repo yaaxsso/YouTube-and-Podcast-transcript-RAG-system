@@ -1,0 +1,962 @@
+{
+  "video_id": "f_02e7f95aca",
+  "title": "neural_network",
+  "source": "data\\media\\neural_network.mp4",
+  "segments": [
+    {
+      "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels,",
+      "start": 3.15,
+      "duration": 8.04
+    },
+    {
+      "text": "but your brain has no trouble recognizing it as a 3. And I want you to take a moment",
+      "start": 11.19,
+      "duration": 4.16
+    },
+    {
+      "text": "to appreciate how crazy it is that brains can do this so effortlessly. I mean this, this",
+      "start": 15.35,
+      "duration": 5.200000000000001
+    },
+    {
+      "text": "and this are also recognizable as 3s, even though the specific values of each pixel is very",
+      "start": 20.55,
+      "duration": 6.079999999999998
+    },
+    {
+      "text": "different from one image to the next. The particular light-sensitive cells in your eye that are firing",
+      "start": 26.63,
+      "duration": 5.760000000000002
+    },
+    {
+      "text": "when you see this 3 are very different from the ones firing when you see this 3. But something,",
+      "start": 32.39,
+      "duration": 5.68
+    },
+    {
+      "text": "in that crazy smart visual cortex of yours, resolves these as representing the same idea while",
+      "start": 38.07,
+      "duration": 6.240000000000002
+    },
+    {
+      "text": "at the same time recognizing other images as their own distinct ideas. But if I told you, hey,",
+      "start": 44.31,
+      "duration": 6.0
+    },
+    {
+      "text": "sit down and write for me a program that takes in a grid of 28x28 pixels like this and outputs a",
+      "start": 50.31,
+      "duration": 7.239999999999995
+    },
+    {
+      "text": "single number between 0 and 10, telling you what it thinks the digit is, while the task goes from",
+      "start": 57.55,
+      "duration": 6.1200000000000045
+    },
+    {
+      "text": "comically trivial to dauntingly difficult. Unless you've been living under a rock, I think I",
+      "start": 63.67,
+      "duration": 5.319999999999993
+    },
+    {
+      "text": "hardly need to motivate the relevance and importance of machine learning and neural networks to the",
+      "start": 68.99,
+      "duration": 4.640000000000001
+    },
+    {
+      "text": "present and to the future. But what I want to do here is show you what a neural network actually is,",
+      "start": 73.63,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "assuming no background, and to help visualize what it's doing, not as a buzzword but as a piece of math.",
+      "start": 78.43,
+      "duration": 5.839999999999989
+    },
+    {
+      "text": "My hope is just that you come away feeling like the structure itself is motivated and to feel like",
+      "start": 84.83,
+      "duration": 4.799999999999997
+    },
+    {
+      "text": "you know what it means when you read or you hear about a neural network quote unquote learning.",
+      "start": 89.63,
+      "duration": 4.719999999999999
+    },
+    {
+      "text": "This video is just going to be devoted to the structure component of that and the following one",
+      "start": 95.23,
+      "duration": 3.9200000000000017
+    },
+    {
+      "text": "is going to tackle learning. What we're going to do is put together a neural network that can learn",
+      "start": 99.15,
+      "duration": 4.799999999999997
+    },
+    {
+      "text": "to recognize handwritten digits. This is a somewhat classic example for introducing the topic.",
+      "start": 103.95,
+      "duration": 8.709999999999994
+    },
+    {
+      "text": "And I'm happy to stick with the status quo here because at the end of the two videos,",
+      "start": 112.66,
+      "duration": 3.6000000000000085
+    },
+    {
+      "text": "I want to point you to a couple good resources where you can learn more and where you can download",
+      "start": 116.26,
+      "duration": 4.159999999999997
+    },
+    {
+      "text": "the code that does this and play with it on your own computer. There are many, many variants of",
+      "start": 120.42,
+      "duration": 6.640000000000001
+    },
+    {
+      "text": "neural networks and in recent years there's been sort of a boom in research towards these variants.",
+      "start": 127.06,
+      "duration": 5.280000000000001
+    },
+    {
+      "text": "But in these two introductory videos, you and I are just going to look at the simplest plain vanilla",
+      "start": 132.34,
+      "duration": 5.199999999999989
+    },
+    {
+      "text": "form with no added frills. This is kind of a necessary prerequisite for understanding any of the more",
+      "start": 137.54,
+      "duration": 5.52000000000001
+    },
+    {
+      "text": "powerful modern variants and trust me, it still has plenty of complexity for us to wrap our minds",
+      "start": 143.06,
+      "duration": 5.039999999999992
+    },
+    {
+      "text": "around. But even in this simplest form, it can learn to recognize handwritten digits, which is a",
+      "start": 148.1,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "pretty cool thing for a computer to be able to do. And at the same time, you'll see how it does fall",
+      "start": 153.54,
+      "duration": 6.159999999999997
+    },
+    {
+      "text": "short of a couple hopes that we might have for it. As the name suggests, neural networks are",
+      "start": 159.7,
+      "duration": 5.920000000000016
+    },
+    {
+      "text": "inspired by the brain. But let's break that down. What are the neurons and in what sense are they linked",
+      "start": 165.62,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "together? Right now, when I say neuron, all I want you to think about is a thing that holds a",
+      "start": 171.14,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "number, specifically a number between 0 and 1. It's really not more than that. For example, the network",
+      "start": 177.38,
+      "duration": 7.599999999999994
+    },
+    {
+      "text": "starts with a bunch of neurons corresponding to each of the 28 times 28 pixels of the input image,",
+      "start": 184.98,
+      "duration": 6.640000000000015
+    },
+    {
+      "text": "which is 784 neurons in total. Each one of these holds a number that represents the gray scale value",
+      "start": 191.62,
+      "duration": 7.280000000000001
+    },
+    {
+      "text": "of the corresponding pixel, ranging from 0 for black pixels up to 1 for white pixels.",
+      "start": 198.98,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "This number inside the neuron is called its activation. And the image you might have in mind here is",
+      "start": 205.22,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "that each neuron is lit up when its activation is a high number. So all of these 784 neurons",
+      "start": 210.58,
+      "duration": 8.539999999999992
+    },
+    {
+      "text": "make up the first layer of our network. Now jumping over to the last layer, this has 10 neurons,",
+      "start": 219.12,
+      "duration": 10.539999999999992
+    },
+    {
+      "text": "each representing one of the digits. The activation in these neurons, again, some number that's",
+      "start": 229.66,
+      "duration": 5.52000000000001
+    },
+    {
+      "text": "between 0 and 1, represents how much the system thinks that a given image corresponds with a given",
+      "start": 235.18,
+      "duration": 6.560000000000002
+    },
+    {
+      "text": "digit. There's also a couple layers in between called the hidden layers, which for the time being",
+      "start": 241.74,
+      "duration": 6.239999999999981
+    },
+    {
+      "text": "should just be a giant question mark, for how on earth this process of recognizing digits is going to",
+      "start": 247.98,
+      "duration": 4.960000000000008
+    },
+    {
+      "text": "be handled. In this network, I chose two hidden layers, each one with 16 neurons. And admittedly,",
+      "start": 252.94,
+      "duration": 6.0
+    },
+    {
+      "text": "that's kind of an arbitrary choice. To be honest, I chose two layers based on how I want to motivate",
+      "start": 259.02,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "the structure in just a moment. And 16, well that was just a nice number to fit on the screen. In practice,",
+      "start": 263.5,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "there is a lot of room for experiment with a specific structure here. The way the network operates,",
+      "start": 269.18,
+      "duration": 5.199999999999989
+    },
+    {
+      "text": "activations in one layer determine the activations of the next layer. And of course, the heart of the",
+      "start": 274.38,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "network, as an information processing mechanism, comes down to exactly how those activations from one layer",
+      "start": 280.22,
+      "duration": 6.399999999999977
+    },
+    {
+      "text": "bring about activations in the next layer. It's meant to be loosely analogous to how in biological",
+      "start": 286.62,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "networks of neurons, some groups of neurons firing cause certain others to fire. Now the network I'm",
+      "start": 292.46,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "showing here has already been trained to recognize digits. And let me show you what I mean by that.",
+      "start": 298.54,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "It means if you feed in an image, lighting up all 784 neurons of the input layer,",
+      "start": 303.5,
+      "duration": 6.079999999999984
+    },
+    {
+      "text": "according to the brightness of each pixel in the image, that pattern of activations",
+      "start": 309.58,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "causes some very specific pattern in the next layer, which causes some pattern in the one after it,",
+      "start": 314.54,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "which finally gives some pattern in the output layer. And the brightest neuron of that output layer",
+      "start": 319.66,
+      "duration": 5.839999999999975
+    },
+    {
+      "text": "is the network's choice, so to speak, for what digit this image represents. And before jumping into",
+      "start": 325.5,
+      "duration": 7.810000000000002
+    },
+    {
+      "text": "the math for how one layer influences the next or how training works, let's just talk about why it's",
+      "start": 333.31,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "even reasonable to expect a layered structure like this to behave intelligently. What are we expecting",
+      "start": 338.91,
+      "duration": 6.0
+    },
+    {
+      "text": "here? What is the best hope for what those middle layers might be doing? Well, when you or I recognize",
+      "start": 345.31,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "digits, we piece together various components. A 9 has a loop up top and a line on the right. And 8 also",
+      "start": 350.99,
+      "duration": 7.1200000000000045
+    },
+    {
+      "text": "has a loop up top, but it's paired with another loop down low. A 4 basically breaks down into 3",
+      "start": 358.11,
+      "duration": 6.399999999999977
+    },
+    {
+      "text": "specific lines and things like that. Now in a perfect world, we might hope that each neuron in the",
+      "start": 364.51,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "second to last layer corresponds with one of these sub components. That anytime you feed in an",
+      "start": 370.83,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "image with, say, a loop up top, like a 9 or an 8, there's some specific neuron whose activation is",
+      "start": 376.51,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "going to be close to 1. And I don't mean this specific loop of pixels, the hope would be that any",
+      "start": 382.75,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "generally loopy pattern towards the top sets off this neuron. That way, going from the third layer",
+      "start": 388.03,
+      "duration": 6.0
+    },
+    {
+      "text": "to the last one, just requires learning which combination of sub components corresponds to which",
+      "start": 394.03,
+      "duration": 5.520000000000039
+    },
+    {
+      "text": "digits. Of course, that just kicks the problem down the road because how would you recognize these",
+      "start": 399.55,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "sub components or even learn what the right sub components should be? And I still haven't even",
+      "start": 404.59,
+      "duration": 4.0
+    },
+    {
+      "text": "talked about how one layer influences the next, but run with me on this one for a moment. Recognizing",
+      "start": 408.59,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "a loop can also break down into sub problems. One reasonable way to do this would be to first recognize",
+      "start": 414.03,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "the various little edges that make it up. Similarly, a long line, like the kind you might see in the",
+      "start": 420.11,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "digits 1 or 4 or 7, well, that's really just a long edge, or maybe you think of it as a certain",
+      "start": 426.43,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "pattern of several smaller edges. So, maybe, our hope is that each neuron in the second layer of",
+      "start": 432.11,
+      "duration": 7.039999999999964
+    },
+    {
+      "text": "the network corresponds with the various relevant little edges. Maybe, when an image like this one",
+      "start": 439.15,
+      "duration": 6.400000000000034
+    },
+    {
+      "text": "comes in, it lights up all of the neurons associated with around 8 to 10 specific little edges,",
+      "start": 445.55,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "which in turn lights up the neurons associated with the upper loop and a long vertical line,",
+      "start": 452.19,
+      "duration": 4.560000000000002
+    },
+    {
+      "text": "and those light up the neuron associated with the 9. Whether or not this is what our final network",
+      "start": 457.31,
+      "duration": 4.9599999999999795
+    },
+    {
+      "text": "actually does is another question. One that I'll come back to once we see how to train the network,",
+      "start": 462.27,
+      "duration": 5.28000000000003
+    },
+    {
+      "text": "but this is a hope that we might have, a sort of goal with the layered structure like this.",
+      "start": 467.55,
+      "duration": 4.639999999999986
+    },
+    {
+      "text": "Moreover, you can imagine how being able to detect edges and patterns like this would be really",
+      "start": 472.99,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "useful for other image recognition tasks. And even beyond image recognition, there are all sorts",
+      "start": 477.79,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "of intelligent things you might want to do that break down into layers of abstraction. Parsing speech,",
+      "start": 483.23,
+      "duration": 5.359999999999957
+    },
+    {
+      "text": "for example, involves taking raw audio and picking out distinct sounds, which combine to make certain",
+      "start": 488.59,
+      "duration": 5.760000000000048
+    },
+    {
+      "text": "syllables, which combine to form words, which combine to make up phrases and more abstract thoughts,",
+      "start": 494.35,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "etc. But getting back to how any of this actually works, picture yourself right now designing",
+      "start": 499.63,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "how exactly the activations in one layer might determine the activations in the next.",
+      "start": 505.95,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "The goal is to have some mechanism that could conceivably combine pixels into edges,",
+      "start": 510.99,
+      "duration": 5.2000000000000455
+    },
+    {
+      "text": "or edges into patterns, or patterns into digits. And to zoom in on one very specific example,",
+      "start": 516.19,
+      "duration": 5.919999999999959
+    },
+    {
+      "text": "let's say the hope is for one particular neuron in the second layer to pick up on whether or not",
+      "start": 522.11,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "the image has an edge in this region here. The question at hand is what parameters should the",
+      "start": 527.71,
+      "duration": 6.639999999999986
+    },
+    {
+      "text": "network have? What dials and knobs should you be able to tweak so that it's expressive enough",
+      "start": 534.35,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "to potentially capture this pattern, or any other pixel pattern, or the pattern that several edges",
+      "start": 540.19,
+      "duration": 5.599999999999909
+    },
+    {
+      "text": "can make a loop and other such things? Well, what we'll do is assign a weight to each one of the",
+      "start": 545.79,
+      "duration": 5.840000000000032
+    },
+    {
+      "text": "connections between our neuron and the neurons from the first layer. These weights are just numbers.",
+      "start": 551.63,
+      "duration": 6.0
+    },
+    {
+      "text": "Then take all of those activations from the first layer and compute their weighted sum according to",
+      "start": 558.43,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "these weights. I find it helpful to think of these weights as being organized into a little grid",
+      "start": 564.75,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "of their own, and I'm going to use green pixels to indicate positive weights and red pixels to",
+      "start": 571.07,
+      "duration": 4.959999999999923
+    },
+    {
+      "text": "indicate negative weights, where the brightness of that pixel is some loose depiction of the weights",
+      "start": 576.03,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "value. Now, if we made the weights associated with almost all of the pixels zero,",
+      "start": 581.31,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "except for some positive weights in this region that we care about, then taking the weighted sum",
+      "start": 586.19,
+      "duration": 5.199999999999932
+    },
+    {
+      "text": "of all the pixel values really just amounts to adding up the values of the pixel just in the region",
+      "start": 591.39,
+      "duration": 5.2000000000000455
+    },
+    {
+      "text": "that we care about. And if you really wanted to pick up on whether there's an edge here,",
+      "start": 596.59,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "what you might do is have some negative weights associated with the surrounding pixels.",
+      "start": 602.51,
+      "duration": 4.080000000000041
+    },
+    {
+      "text": "Then the sum is largest when those middle pixels are bright, but the surrounding pixels are darker.",
+      "start": 607.31,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "When you compute a weighted sum like this, you might come out with any number, but for this network,",
+      "start": 613.55,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "what we want is for activations to be some value between zero and one. So a common thing to do",
+      "start": 619.63,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "is to pump this weighted sum into some function that squishes the real number line into the range",
+      "start": 625.07,
+      "duration": 5.519999999999982
+    },
+    {
+      "text": "between zero and one. And a common function that does this is called the sigmoid function,",
+      "start": 630.59,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "also known as a logistic curve, basically very negative inputs end up close to zero, very positive",
+      "start": 635.71,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "inputs end up close to one, and it just steadily increases around the input zero. So the activation",
+      "start": 641.95,
+      "duration": 8.449999999999932
+    },
+    {
+      "text": "of the neuron here is basically a measure of how positive the relevant weighted sum is.",
+      "start": 650.4,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "But maybe it's not that you want the neuron to light up when the weighted sum is bigger than zero.",
+      "start": 657.68,
+      "duration": 4.6400000000001
+    },
+    {
+      "text": "Maybe you only want it to be active when the sum is bigger than say 10. That is, you want some bias",
+      "start": 662.32,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "for it to be inactive. What we'll do then is just add in some other number like negative 10",
+      "start": 668.88,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "to this weighted sum before plugging it through the sigmoid squishing function. That additional number",
+      "start": 675.2,
+      "duration": 6.319999999999936
+    },
+    {
+      "text": "is called the bias. So the weights tell you what pixel pattern this neuron in the second layer is",
+      "start": 681.52,
+      "duration": 5.920000000000073
+    },
+    {
+      "text": "picking up on, and the bias tells you how high the weighted sum needs to be before the neuron starts",
+      "start": 687.44,
+      "duration": 6.239999999999895
+    },
+    {
+      "text": "getting meaningfully active. And that is just one neuron. Every other neuron in this layer is going",
+      "start": 693.68,
+      "duration": 7.2000000000000455
+    },
+    {
+      "text": "to be connected to all 784 pixel neurons from the first layer, and each one of those 784 connections",
+      "start": 700.88,
+      "duration": 7.600000000000023
+    },
+    {
+      "text": "has its own weight associated with it. Also each one has some bias, some other number that you add",
+      "start": 708.48,
+      "duration": 6.399999999999977
+    },
+    {
+      "text": "on to the weighted sum before squishing it with the sigmoid. And that's a lot to think about.",
+      "start": 714.88,
+      "duration": 4.960000000000036
+    },
+    {
+      "text": "With this hidden layer of 16 neurons, that's a total of 784 times 16 weights, along with 16",
+      "start": 719.84,
+      "duration": 7.600000000000023
+    },
+    {
+      "text": "biases. And all of that is just the connections from the first layer to the second.",
+      "start": 727.44,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "The connections between the other layers also have a bunch of weights and biases associated with them.",
+      "start": 732.32,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "All said and done, this network has almost exactly 13,000 total weights and biases.",
+      "start": 738.16,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "13,000 knobs and dials that can be tweaked and turned to make this network behave in different ways.",
+      "start": 744.24,
+      "duration": 5.600000000000023
+    },
+    {
+      "text": "So when we talk about learning, what that's referring to is getting the computer to find a valid",
+      "start": 750.8,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "setting for all of these many, many numbers so that it'll actually solve the problem at hand.",
+      "start": 756.56,
+      "duration": 4.6400000000001
+    },
+    {
+      "text": "One thought experiment that is at once fun and kind of horrifying is to imagine sitting down and",
+      "start": 762.48,
+      "duration": 5.199999999999932
+    },
+    {
+      "text": "setting all of these weights and biases by hand, purposefully tweaking the numbers so that the",
+      "start": 767.68,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "second layer picks up on edges, the third layer picks up on patterns, etc. I personally find this",
+      "start": 772.24,
+      "duration": 5.919999999999959
+    },
+    {
+      "text": "satisfying rather than just treating the network as a total black box because when the network doesn't",
+      "start": 778.16,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "perform the way you anticipate, if you've built up a little bit of a relationship with what those",
+      "start": 783.52,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "weights and biases actually mean, you have a starting place for experimenting with how to change",
+      "start": 788.08,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "the structure to improve. Or when the network does work, but not for the reasons you might expect,",
+      "start": 792.88,
+      "duration": 5.440000000000055
+    },
+    {
+      "text": "digging into what the weights and biases are doing is a good way to challenge your assumptions and",
+      "start": 798.4,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "really expose the full space of possible solutions. By the way, the actual function here is a little",
+      "start": 802.96,
+      "duration": 6.0
+    },
+    {
+      "text": "cumbersome to write down, don't you think? So let me show you a more notationally compact way that",
+      "start": 808.96,
+      "duration": 6.719999999999914
+    },
+    {
+      "text": "these connections are represented. This is how you'd see it if you choose to read out more about",
+      "start": 815.68,
+      "duration": 4.0
+    },
+    {
+      "text": "neural networks. Organize all of the activations from one layer into a column as a vector.",
+      "start": 819.68,
+      "duration": 6.32000000000005
+    },
+    {
+      "text": "Then organize all of the weights as a matrix, where each row of that matrix corresponds to the",
+      "start": 826.72,
+      "duration": 6.7999999999999545
+    },
+    {
+      "text": "connections between one layer and a particular neuron in the next layer. What that means is that",
+      "start": 833.52,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "taking the weighted sum of the activations in the first layer, according to these weights,",
+      "start": 839.28,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "corresponds to one of the terms in the matrix vector product of everything we have on the left here.",
+      "start": 843.84,
+      "duration": 5.439999999999941
+    },
+    {
+      "text": "By the way, so much of machine learning just comes down to having a good grasp of linear algebra,",
+      "start": 853.76,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "so for any of you who want a nice visual understanding for matrices and what matrix vector",
+      "start": 858.56,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "multiplication means, take a look at the series I did on linear algebra, especially chapter 3.",
+      "start": 862.96,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "Back to our expression, instead of talking about adding the bias to each one of these values",
+      "start": 869.04,
+      "duration": 4.560000000000059
+    },
+    {
+      "text": "independently, we represent it by organizing all those biases into a vector and adding the entire",
+      "start": 873.6,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "vector to the previous matrix vector product. Then as a final step, I'll wrap a sigmoid around the",
+      "start": 879.76,
+      "duration": 6.720000000000027
+    },
+    {
+      "text": "outside here. And what that's supposed to represent is that you're going to apply the sigmoid",
+      "start": 886.48,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "function to each specific component of the resulting vector inside. So once you write down this weight",
+      "start": 890.96,
+      "duration": 6.719999999999914
+    },
+    {
+      "text": "matrix and these vectors as their own symbols, you can communicate the full transition of activations",
+      "start": 897.68,
+      "duration": 5.760000000000105
+    },
+    {
+      "text": "from one layer to the next in an extremely tight and neat little expression. And this makes the",
+      "start": 903.44,
+      "duration": 5.3599999999999
+    },
+    {
+      "text": "relevant code both a lot simpler and a lot faster since many libraries optimize the hack out of matrix",
+      "start": 908.8,
+      "duration": 6.080000000000041
+    },
+    {
+      "text": "multiplication. Remember how earlier I said these neurons are simply things that hold numbers?",
+      "start": 914.88,
+      "duration": 6.480000000000018
+    },
+    {
+      "text": "Well of course the specific numbers that they hold depends on the image you feed in.",
+      "start": 922.08,
+      "duration": 4.159999999999968
+    },
+    {
+      "text": "So it's actually more accurate to think of each neuron as a function, one that takes in the outputs",
+      "start": 928.08,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "of all the neurons in the previous layer and spits out a number between 0 and 1. Really the entire",
+      "start": 933.84,
+      "duration": 6.159999999999968
+    },
+    {
+      "text": "network is just a function, one that takes in 784 numbers as an input and spits out 10 numbers as an",
+      "start": 940.0,
+      "duration": 6.559999999999945
+    },
+    {
+      "text": "output. It's an absurdly complicated function, one that involves 13,000 parameters in the forms of",
+      "start": 946.56,
+      "duration": 6.0
+    },
+    {
+      "text": "these weights and biases that pick up uncertain patterns and which involves iterating many matrix",
+      "start": 952.56,
+      "duration": 4.880000000000109
+    },
+    {
+      "text": "vector products and the sigmoid squishification function. But it's just a function nonetheless.",
+      "start": 957.44,
+      "duration": 5.199999999999932
+    },
+    {
+      "text": "And in a way, it's kind of reassuring that it looks complicated. I mean if there were any simpler,",
+      "start": 963.52,
+      "duration": 5.279999999999973
+    },
+    {
+      "text": "what hope would we have that it could take on the challenge of recognizing digits?",
+      "start": 968.8,
+      "duration": 3.4400000000000546
+    },
+    {
+      "text": "And how does it take on that challenge? How does this network learn the appropriate weights and",
+      "start": 973.12,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "biases just by looking at data? Oh, that's what I'll show in the next video. And I'll also dig a",
+      "start": 977.6,
+      "duration": 5.199999999999932
+    },
+    {
+      "text": "little more into what this particular network we're seeing is really doing. Now is the point I suppose",
+      "start": 982.8,
+      "duration": 5.680000000000064
+    },
+    {
+      "text": "I should say subscribe to stay notified about when that video or any new videos come out,",
+      "start": 988.48,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "but realistically most of you don't actually receive notifications from YouTube, do you?",
+      "start": 992.96,
+      "duration": 4.319999999999936
+    },
+    {
+      "text": "Maybe more honestly, I should say subscribe so that the neural networks that underlie YouTube's",
+      "start": 997.84,
+      "duration": 4.399999999999977
+    },
+    {
+      "text": "recommendation algorithm are primed to believe that you want to see content from this channel get",
+      "start": 1002.24,
+      "duration": 4.559999999999945
+    },
+    {
+      "text": "recommended to you. Anyway, stay posted for more. Thank you very much to everyone supporting these",
+      "start": 1006.8,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "videos on Patreon. I've been a little slow to progress in the probability series this summer,",
+      "start": 1012.56,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "but I'm jumping back into it after this project, so patrons you can look out for updates there.",
+      "start": 1016.96,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "To close things off here, I have with me Lisha Lee who did her PhD work on the theoretical",
+      "start": 1023.5,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "side of deep learning, and who currently works at a venture capital firm called Amplify Partners,",
+      "start": 1027.9,
+      "duration": 4.240000000000009
+    },
+    {
+      "text": "who kindly provided some of the funding for this video. So, Lisha, one thing I think we should quickly",
+      "start": 1032.14,
+      "duration": 5.119999999999891
+    },
+    {
+      "text": "bring up is this sigmoid function. As I understand it, early networks use this to squish the relevant",
+      "start": 1037.26,
+      "duration": 5.039999999999964
+    },
+    {
+      "text": "weighted sum into that interval between zero and one, you know kind of motivated by this biological",
+      "start": 1042.3,
+      "duration": 4.7999999999999545
+    },
+    {
+      "text": "analogy of neurons either being inactive or active. Exactly. But relatively few modern networks actually",
+      "start": 1047.1,
+      "duration": 5.8400000000001455
+    },
+    {
+      "text": "use sigmoid anymore. It's kind of old school, right? Yeah, or rather, relus seems to be much easier to train.",
+      "start": 1052.94,
+      "duration": 6.240000000000009
+    },
+    {
+      "text": "And relus stands for rectified linear unit? Yes, it's this kind of function where you're just taking",
+      "start": 1059.18,
+      "duration": 5.919999999999845
+    },
+    {
+      "text": "a max of zero and A where A is given by what you were explaining in the video and what this was sort of",
+      "start": 1065.1,
+      "duration": 7.360000000000127
+    },
+    {
+      "text": "motivated from I think was partially by a biological analogy with how neurons would either be activated",
+      "start": 1072.46,
+      "duration": 8.319999999999936
+    },
+    {
+      "text": "or not. And so, if it passes a certain threshold, it would be the identity function. But if it",
+      "start": 1080.78,
+      "duration": 5.759999999999991
+    },
+    {
+      "text": "did not, then it would just not be activated. So, it'd be zero. So, it's kind of a simplification.",
+      "start": 1086.54,
+      "duration": 4.400000000000091
+    },
+    {
+      "text": "Using sigmoids didn't help training, or it was very difficult to train at some point and people",
+      "start": 1090.94,
+      "duration": 5.679999999999836
+    },
+    {
+      "text": "just tried relu, and it happened to work very well for these incredibly deep neural networks.",
+      "start": 1096.62,
+      "duration": 8.240000000000009
+    },
+    {
+      "text": "All right. Thank you, Lisha.",
+      "start": 1104.86,
+      "duration": 1.4400000000000546
+    }
+  ]
+}

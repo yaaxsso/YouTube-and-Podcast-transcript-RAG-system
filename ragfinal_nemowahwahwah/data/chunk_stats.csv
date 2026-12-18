@@ -1,0 +1,4 @@
+chunking,window_s,overlap_s,n_chunks,chunks_per_video,mean_words,median_words,std_words,p10_words,p90_words,mean_dur_s,max_dur_s,short_chunks(<8s)
+fixed20,20,3,190,63.3,49.0,52.0,12.7,33.900000000000006,62.0,16.7,34.2,3
+fixed40,40,5,90,30.0,107.7,111.0,21.6,85.5,130.10000000000002,37.1,39.9,0
+fixed60,60,8,62,20.7,164.0,170.0,27.4,137.6,186.9,56.5,77.2,0

@@ -1,0 +1,20 @@
+{
+  "R@1": 0.25,
+  "R@3": 1.0,
+  "R@5": 1.0,
+  "R@10": 1.0,
+  "MRR@10": 0.5833333333333334,
+  "n_questions": 4,
+  "R@5_ci95": [
+    1.0,
+    1.0
+  ],
+  "chunking": "fixed20",
+  "model": "minilm",
+  "n_test_chunks": 64,
+  "by_type_R@5": {
+    "explanation": 1.0,
+    "factual": 1.0,
+    "multi-part": 1.0
+  }
+}
