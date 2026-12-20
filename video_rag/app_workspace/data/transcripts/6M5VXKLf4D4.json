@@ -1,0 +1,442 @@
+{
+  "video_id": "6M5VXKLf4D4",
+  "title": "Deep Learning | What is Deep Learning? | Deep Learning Tutorial For Beginners | 2026 | Simplilearn",
+  "source": "https://www.youtube.com/watch?v=6M5VXKLf4D4",
+  "segments": [
+    {
+      "text": "Ever wondered how Google translates an entire web page to a different language in a matter",
+      "start": 0.0,
+      "duration": 4.98
+    },
+    {
+      "text": "of seconds?",
+      "start": 4.98,
+      "duration": 1.0
+    },
+    {
+      "text": "Or, your phone gallery group's images, based on their location?",
+      "start": 5.98,
+      "duration": 4.0
+    },
+    {
+      "text": "All of this is a product of deep learning, but what exactly is deep learning?",
+      "start": 9.98,
+      "duration": 5.699999999999999
+    },
+    {
+      "text": "Deep learning is a subset of machine learning, which in turn is a subset of artificial intelligence.",
+      "start": 15.68,
+      "duration": 6.100000000000001
+    },
+    {
+      "text": "Artificial intelligence is a technique that enables a machine to mimic human behavior.",
+      "start": 21.78,
+      "duration": 5.099999999999998
+    },
+    {
+      "text": "Deep learning learning is a technique to achieve AI through algorithms trained with data.",
+      "start": 26.88,
+      "duration": 5.180000000000003
+    },
+    {
+      "text": "And finally, deep learning is a type of machine learning inspired by the structure of the",
+      "start": 32.06,
+      "duration": 4.799999999999997
+    },
+    {
+      "text": "human brain.",
+      "start": 36.86,
+      "duration": 1.2000000000000028
+    },
+    {
+      "text": "In terms of deep learning, this structure is called an artificial neural network.",
+      "start": 38.06,
+      "duration": 4.839999999999996
+    },
+    {
+      "text": "Let's understand deep learning better, and how it's different from machine learning.",
+      "start": 42.9,
+      "duration": 4.640000000000001
+    },
+    {
+      "text": "Say we create a machine that could differentiate between tomatoes and cherries.",
+      "start": 47.54,
+      "duration": 4.560000000000002
+    },
+    {
+      "text": "If done using machine learning, we'd have to tell the machine the features based on",
+      "start": 52.1,
+      "duration": 4.119999999999997
+    },
+    {
+      "text": "which the two can be differentiated.",
+      "start": 56.22,
+      "duration": 2.5799999999999983
+    },
+    {
+      "text": "These features could be the size and the type of stem on them.",
+      "start": 58.8,
+      "duration": 3.740000000000002
+    },
+    {
+      "text": "With deep learning on the other hand, the features are picked out by the neural network",
+      "start": 62.54,
+      "duration": 4.399999999999999
+    },
+    {
+      "text": "without human intervention.",
+      "start": 66.94,
+      "duration": 1.8799999999999955
+    },
+    {
+      "text": "Of course, that kind of independence comes at the cost of having a much higher volume",
+      "start": 68.82,
+      "duration": 4.440000000000012
+    },
+    {
+      "text": "of data to train our machine.",
+      "start": 73.26,
+      "duration": 2.1599999999999966
+    },
+    {
+      "text": "Now, let's dive into the working of neural networks.",
+      "start": 75.42,
+      "duration": 3.799999999999997
+    },
+    {
+      "text": "Here, we have three students, each of them write down the digit nine on a piece of paper.",
+      "start": 79.22,
+      "duration": 5.640000000000001
+    },
+    {
+      "text": "Notably, they don't all write it identically.",
+      "start": 84.86,
+      "duration": 3.0799999999999983
+    },
+    {
+      "text": "The human brain can easily recognize the digits, but what if a computer had to recognize",
+      "start": 87.94,
+      "duration": 5.6000000000000085
+    },
+    {
+      "text": "them?",
+      "start": 93.54,
+      "duration": 1.0
+    },
+    {
+      "text": "That's where deep learning comes in.",
+      "start": 94.54,
+      "duration": 2.759999999999991
+    },
+    {
+      "text": "Here's a neural network trained to identify handwritten digits.",
+      "start": 97.3,
+      "duration": 4.0
+    },
+    {
+      "text": "Each number is present as an image of 28 x 28 pixels.",
+      "start": 101.3,
+      "duration": 4.320000000000007
+    },
+    {
+      "text": "Now, that amounts to a total of 784 pixels.",
+      "start": 105.62,
+      "duration": 4.439999999999998
+    },
+    {
+      "text": "Neurons, the core entity of a neural network, is where the information processing takes place.",
+      "start": 110.06,
+      "duration": 6.159999999999997
+    },
+    {
+      "text": "Each of the 784 pixels is fed to a neuron in the first layer of our neural network.",
+      "start": 116.22,
+      "duration": 6.320000000000007
+    },
+    {
+      "text": "This forms the input layer.",
+      "start": 122.54,
+      "duration": 2.4399999999999977
+    },
+    {
+      "text": "On the other hand, we have the output layer with each neuron representing a digit with",
+      "start": 124.98,
+      "duration": 4.839999999999989
+    },
+    {
+      "text": "the hidden layers existing between them.",
+      "start": 129.82,
+      "duration": 2.719999999999999
+    },
+    {
+      "text": "The information is transferred from one layer to another over connecting channels.",
+      "start": 132.54,
+      "duration": 5.159999999999997
+    },
+    {
+      "text": "Each of these has a value attached to it, and hence is called a weighted channel.",
+      "start": 137.7,
+      "duration": 5.280000000000001
+    },
+    {
+      "text": "All neurons have a unique number associated with it called bias.",
+      "start": 142.98,
+      "duration": 4.560000000000002
+    },
+    {
+      "text": "This bias is added to the weighted sum of inputs reaching the neuron, which is then applied",
+      "start": 147.54,
+      "duration": 5.680000000000007
+    },
+    {
+      "text": "to a function known as the activation function.",
+      "start": 153.22,
+      "duration": 3.8799999999999955
+    },
+    {
+      "text": "The result of the activation function determines if the neuron gets activated.",
+      "start": 157.1,
+      "duration": 5.1200000000000045
+    },
+    {
+      "text": "Every activated neuron passes on information to the following layers.",
+      "start": 162.22,
+      "duration": 4.759999999999991
+    },
+    {
+      "text": "This continues up to the second last layer.",
+      "start": 166.98,
+      "duration": 3.4399999999999977
+    },
+    {
+      "text": "The one neuron activated in the output layer corresponds to the input digit.",
+      "start": 170.42,
+      "duration": 5.200000000000017
+    },
+    {
+      "text": "The weights and bias are continuously adjusted to produce a well-trained network.",
+      "start": 175.62,
+      "duration": 5.079999999999984
+    },
+    {
+      "text": "So where is deep learning applied?",
+      "start": 180.7,
+      "duration": 2.4000000000000057
+    },
+    {
+      "text": "In customer support.",
+      "start": 183.1,
+      "duration": 1.5200000000000102
+    },
+    {
+      "text": "When most people converse with customer support agents, the conversation seems so real.",
+      "start": 184.62,
+      "duration": 5.439999999999998
+    },
+    {
+      "text": "They don't even realize that it's actually a bot on the other side.",
+      "start": 190.06,
+      "duration": 3.8400000000000034
+    },
+    {
+      "text": "In medical care, neural networks detect cancer cells and analyze MRI images to give detailed",
+      "start": 193.9,
+      "duration": 6.039999999999992
+    },
+    {
+      "text": "results.",
+      "start": 199.94,
+      "duration": 1.3600000000000136
+    },
+    {
+      "text": "Self-driving cars.",
+      "start": 201.3,
+      "duration": 1.6399999999999864
+    },
+    {
+      "text": "What seem like science fiction is now a reality.",
+      "start": 202.94,
+      "duration": 3.8400000000000034
+    },
+    {
+      "text": "Apple, Tesla, and Nissan are only a few of the companies working on self-driving cars.",
+      "start": 206.78,
+      "duration": 5.599999999999994
+    },
+    {
+      "text": "So deep learning has a vast scope, but it two faces some limitations.",
+      "start": 212.38,
+      "duration": 5.640000000000015
+    },
+    {
+      "text": "The first as we discussed earlier is data.",
+      "start": 218.02,
+      "duration": 3.2399999999999807
+    },
+    {
+      "text": "While deep learning is the most efficient way to deal with unstructured data, a neural",
+      "start": 221.26,
+      "duration": 4.480000000000018
+    },
+    {
+      "text": "network requires a massive volume of data to train.",
+      "start": 225.74,
+      "duration": 3.799999999999983
+    },
+    {
+      "text": "Let's assume we always have access to the necessary amount of data.",
+      "start": 229.54,
+      "duration": 4.159999999999997
+    },
+    {
+      "text": "Processing this is not within the capability of every machine.",
+      "start": 233.7,
+      "duration": 4.0800000000000125
+    },
+    {
+      "text": "And that brings us to our second limitation, computational power.",
+      "start": 237.78,
+      "duration": 4.840000000000003
+    },
+    {
+      "text": "Training a neural network requires graphical processing units, which have thousands of",
+      "start": 242.62,
+      "duration": 5.240000000000009
+    },
+    {
+      "text": "cores, as compared to CPUs, and GPUs are of course more expensive.",
+      "start": 247.86,
+      "duration": 6.319999999999993
+    },
+    {
+      "text": "And finally, we come down to training time.",
+      "start": 254.18,
+      "duration": 3.3600000000000136
+    },
+    {
+      "text": "Deep neural networks take hours or even months to train.",
+      "start": 257.54,
+      "duration": 3.919999999999959
+    },
+    {
+      "text": "The time increases with the amount of data and number of layers in the network.",
+      "start": 261.46,
+      "duration": 4.920000000000016
+    },
+    {
+      "text": "So here's a short quiz for you.",
+      "start": 266.38,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Arrange the following statements in order to describe the working of a neural network.",
+      "start": 268.9,
+      "duration": 4.8799999999999955
+    },
+    {
+      "text": "A, the bias is added.",
+      "start": 273.78,
+      "duration": 2.160000000000025
+    },
+    {
+      "text": "B, the weighted sum of the inputs is calculated.",
+      "start": 275.94,
+      "duration": 3.5600000000000023
+    },
+    {
+      "text": "C, specific neuron is activated.",
+      "start": 279.5,
+      "duration": 3.2799999999999727
+    },
+    {
+      "text": "D, the result is fed to an activation function.",
+      "start": 282.78,
+      "duration": 3.8800000000000523
+    },
+    {
+      "text": "Leave your answers in the comment section below.",
+      "start": 286.66,
+      "duration": 2.519999999999982
+    },
+    {
+      "text": "Three of you stand a chance to win Amazon vouchers.",
+      "start": 289.18,
+      "duration": 3.1200000000000045
+    },
+    {
+      "text": "So hurry.",
+      "start": 292.3,
+      "duration": 0.839999999999975
+    },
+    {
+      "text": "Some of the popular deep learning frameworks include TensorFlow, PyTorch, Keras, Deep Learning",
+      "start": 293.14,
+      "duration": 5.480000000000018
+    },
+    {
+      "text": "for J, Cafe, and Microsoft Cognitive Toolkit.",
+      "start": 298.62,
+      "duration": 4.519999999999982
+    },
+    {
+      "text": "Considering the future predictions for deep learning and AI, we seem to have only scratched",
+      "start": 303.14,
+      "duration": 4.920000000000016
+    },
+    {
+      "text": "the surface.",
+      "start": 308.06,
+      "duration": 1.0
+    },
+    {
+      "text": "In fact, Horace technology is working on a device for the blind that uses deep learning",
+      "start": 309.06,
+      "duration": 4.800000000000011
+    },
+    {
+      "text": "with computer vision to describe the world to the users.",
+      "start": 313.86,
+      "duration": 4.079999999999984
+    },
+    {
+      "text": "Replicating the human mind at the entirety may be not just an episode of science fiction",
+      "start": 317.94,
+      "duration": 5.360000000000014
+    },
+    {
+      "text": "for too long.",
+      "start": 323.3,
+      "duration": 1.3600000000000136
+    },
+    {
+      "text": "The future is indeed full of surprises.",
+      "start": 324.66,
+      "duration": 3.1999999999999886
+    },
+    {
+      "text": "And that is deep learning for you in short.",
+      "start": 327.86,
+      "duration": 2.839999999999975
+    },
+    {
+      "text": "If you enjoyed this video, do like and share it.",
+      "start": 330.7,
+      "duration": 2.8000000000000114
+    },
+    {
+      "text": "Also, subscribe to our channel if you haven't yet, as we have a lot more exciting videos",
+      "start": 333.5,
+      "duration": 5.0400000000000205
+    },
+    {
+      "text": "coming up.",
+      "start": 338.54,
+      "duration": 1.0
+    },
+    {
+      "text": "Fun learning till then!",
+      "start": 339.54,
+      "duration": 1.3599999999999568
+    }
+  ]
+}

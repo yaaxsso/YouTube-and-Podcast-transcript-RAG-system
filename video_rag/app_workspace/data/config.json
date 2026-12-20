@@ -1,0 +1,64 @@
+{
+  "created": "2026-12-18T14:57:35",
+  "chunking": {
+    "name": "fixed20",
+    "type": "fixed",
+    "window": 20,
+    "overlap": 3
+  },
+  "embedding": {
+    "key": "minilm",
+    "hf_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "query_prefix": "",
+    "passage_prefix": "",
+    "dim": 384,
+    "max_seq_tokens": 256,
+    "normalized": true,
+    "similarity": "cosine (dot product)"
+  },
+  "text_versions": {
+    "dense": "text (lightly cleaned, case and punctuation kept)",
+    "bm25_tfidf": "text_norm (lowercase, tokens, stopwords removed)"
+  },
+  "selection": {
+    "rule": "highest Recall@5 on development questions, ties: MRR@10 then embedding time",
+    "split": "dev",
+    "dev_metrics": {
+      "R@1": 1.0,
+      "R@3": 1.0,
+      "R@5": 1.0,
+      "R@10": 1.0,
+      "MRR@10": 1.0
+    },
+    "n_dev_questions": 6
+  },
+  "test_metrics": {
+    "R@1": 0.25,
+    "R@3": 1.0,
+    "R@5": 1.0,
+    "R@10": 1.0,
+    "MRR@10": 0.5833333333333334,
+    "n_questions": 4,
+    "R@5_ci95": [
+      1.0,
+      1.0
+    ],
+    "chunking": "fixed20",
+    "model": "minilm",
+    "n_test_chunks": 64,
+    "by_type_R@5": {
+      "explanation": 1.0,
+      "factual": 1.0,
+      "multi-part": 1.0
+    }
+  },
+  "files": {
+    "chunks": "data/chunks.json",
+    "embeddings": "data/embeddings/fixed20__minilm.npy",
+    "embedding_ids": "data/embeddings/fixed20__ids.json",
+    "split": "data/split.json",
+    "questions": "data/eval_questions.csv"
+  },
+  "seed": 42,
+  "device_for_timing": "CPU"
+}

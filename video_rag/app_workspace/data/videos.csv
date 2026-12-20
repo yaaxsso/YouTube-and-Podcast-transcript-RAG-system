@@ -1,0 +1,4 @@
+video_id,title,topic,source,origin,duration_min,n_segments,words,topic_method,topic_confidence
+f_02e7f95aca,neural_network,technology,data\media\neural_network.mp4,local_whisper,18.4,191,3366,automatic,0.6
+f_5b8c1f055c,short_wave,mathematics,data\media\short_wave.mp3,local_whisper,14.9,346,2588,automatic,0.4
+f_cb95a1f134,ted_creativity,history,data\media\ted_creativity.mp4,local_whisper,20.1,179,3197,automatic,0.33

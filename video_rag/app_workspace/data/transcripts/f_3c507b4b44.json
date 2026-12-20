@@ -1,0 +1,167 @@
+{
+  "video_id": "f_3c507b4b44",
+  "title": "Machine Learning Explained in 100 Seconds",
+  "source": "/Users/yasminislam/YouTube-and-Podcast-transcript-RAG-system/video_rag/app_workspace/data/media/Machine Learning Explained in 100 Seconds.mp4",
+  "segments": [
+    {
+      "text": "Machine Learning, teach a computer how to perform a task without explicitly programming it",
+      "start": 0.0,
+      "duration": 5.12
+    },
+    {
+      "text": "to perform said task. Instead, feed data into an algorithm to gradually improve outcomes with",
+      "start": 5.12,
+      "duration": 5.6000000000000005
+    },
+    {
+      "text": "experience, similar to how organic life learns. The term was coined in 1959 by Arthur Samuel",
+      "start": 10.72,
+      "duration": 5.839999999999998
+    },
+    {
+      "text": "at IBM, who was developing artificial intelligence that could play checkers. Half a century later,",
+      "start": 16.56,
+      "duration": 4.960000000000001
+    },
+    {
+      "text": "and predictive models are embedded in many of the products we use every day, which perform two",
+      "start": 21.52,
+      "duration": 4.48
+    },
+    {
+      "text": "fundamental jobs. One is to classify data, like is there another car on the road, or does this",
+      "start": 26.0,
+      "duration": 4.879999999999999
+    },
+    {
+      "text": "patient have cancer? The other is to make predictions about future outcomes, like will the stock go up,",
+      "start": 30.88,
+      "duration": 5.440000000000001
+    },
+    {
+      "text": "or which YouTube video do you want to watch next. The first step in the process is to acquire and",
+      "start": 36.32,
+      "duration": 4.799999999999997
+    },
+    {
+      "text": "clean up data. Lots and lots of data. The better the data represents the problem, the better the",
+      "start": 41.12,
+      "duration": 4.640000000000001
+    },
+    {
+      "text": "results. Garbage in, garbage out. The data needs to have some kind of signal to be valuable to",
+      "start": 45.76,
+      "duration": 4.800000000000004
+    },
+    {
+      "text": "the algorithm for making predictions. And data scientists perform a job called feature engineering",
+      "start": 50.56,
+      "duration": 4.960000000000001
+    },
+    {
+      "text": "to transform raw data into features that better represent the underlying problem.",
+      "start": 55.52,
+      "duration": 4.559999999999995
+    },
+    {
+      "text": "The next step is to separate the data into a training set and testing set. The training data is",
+      "start": 60.08,
+      "duration": 5.200000000000003
+    },
+    {
+      "text": "fed into an algorithm to build a model, then the testing data is used to validate the accuracy",
+      "start": 65.28,
+      "duration": 5.200000000000003
+    },
+    {
+      "text": "or error of the model. The next step is to choose an algorithm, which might be a simple statistical",
+      "start": 70.48,
+      "duration": 5.039999999999992
+    },
+    {
+      "text": "model like linear or logistic regression, or a decision tree that assigns different weights to",
+      "start": 75.52,
+      "duration": 4.88000000000001
+    },
+    {
+      "text": "features in the data, or you might get fancy with a convolutional neural network, which is an",
+      "start": 80.48,
+      "duration": 4.560000000000002
+    },
+    {
+      "text": "algorithm that also assigns weights to features, but also takes the input data and creates additional",
+      "start": 85.04,
+      "duration": 5.279999999999987
+    },
+    {
+      "text": "features automatically. And that's extremely useful for data sets that contain things like images",
+      "start": 90.32,
+      "duration": 4.88000000000001
+    },
+    {
+      "text": "or natural language, where manual feature engineering is virtually impossible. Every one of these",
+      "start": 95.2,
+      "duration": 4.640000000000001
+    },
+    {
+      "text": "algorithms learns to get better by comparing its predictions to an error function. If it's a",
+      "start": 99.84,
+      "duration": 4.719999999999999
+    },
+    {
+      "text": "classification problem, like is this animal a cat or a dog, the error function might be accuracy.",
+      "start": 104.56,
+      "duration": 5.519999999999996
+    },
+    {
+      "text": "If it's a regression problem, like how much will a loaf of bread costs next year,",
+      "start": 110.08,
+      "duration": 3.9200000000000017
+    },
+    {
+      "text": "then it might be mean absolute error. Python is the language of choice among data scientists,",
+      "start": 114.0,
+      "duration": 4.959999999999994
+    },
+    {
+      "text": "but R and Julia are also popular options, and there are many supporting frameworks out there",
+      "start": 118.96,
+      "duration": 4.88000000000001
+    },
+    {
+      "text": "to make the process approachable. The end result of the machine learning process is a model,",
+      "start": 123.84,
+      "duration": 4.400000000000006
+    },
+    {
+      "text": "which is just a file that takes some input data in the same shape that it was trained on,",
+      "start": 128.24,
+      "duration": 4.47999999999999
+    },
+    {
+      "text": "then spits out a prediction that tries to minimize the error that it was optimized for. It can then",
+      "start": 132.72,
+      "duration": 4.640000000000015
+    },
+    {
+      "text": "be embedded on an actual device or deployed to the cloud to build a real-world product. This has",
+      "start": 137.36,
+      "duration": 5.039999999999992
+    },
+    {
+      "text": "been machine learning in 100 seconds. Like and subscribe if you want to see more short videos",
+      "start": 142.4,
+      "duration": 4.239999999999981
+    },
+    {
+      "text": "like this, and leave a comment if you want to see more machine learning content on this channel.",
+      "start": 146.64,
+      "duration": 3.920000000000016
+    },
+    {
+      "text": "Thanks for watching, and I will see you in the next one.",
+      "start": 150.56,
+      "duration": 3.4399999999999977
+    }
+  ]
+}

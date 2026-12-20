@@ -1,0 +1,10 @@
+# Website (Streamlit) on top of Person A, B and C.
+# Install:  pip install -r video_rag/requirements-app.txt
+-r requirements-person-c.txt
+streamlit>=1.40
+# Person A: transcription of newly added videos
+faster-whisper
+# Adding YouTube links: captions first, audio as a fallback
+youtube-transcript-api
+yt-dlp
+# also needed on the computer (not pip): ffmpeg
