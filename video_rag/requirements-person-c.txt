@@ -1,0 +1,22 @@
+# Person C (answers, agent, answer metrics) on top of Person A's and B's pipeline.
+# On Colab most of these are preinstalled; the notebook installs the missing ones.
+# Retrieval (Person A / B)
+sentence-transformers
+faiss-cpu
+chromadb
+opencv-python-headless
+pillow
+pandas
+scikit-learn
+scipy
+matplotlib
+# Generation (Person C)
+torch
+transformers>=4.45
+accelerate
+# bitsandbytes            # only if CConfig.load_in_4bit=True on a small GPU
+# Answer metrics (Person C)
+rouge-score
+bert-score
+# Tests
+pytest

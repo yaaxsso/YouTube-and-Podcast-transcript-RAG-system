@@ -1,0 +1,7 @@
+# Person C: local caches (embedding cache, copy of the ChromaDB folder, clips) are rebuilt on every run
+person_c_outputs/cache/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# never commit credentials
+.env
