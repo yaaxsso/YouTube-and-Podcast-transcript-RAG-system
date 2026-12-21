@@ -1,0 +1,39 @@
+# Website (Streamlit): GPU version for NVIDIA graphics cards (CUDA 12).
+#
+# Install in this order, inside a fresh virtual environment:
+#   1.  pip install torch --index-url https://download.pytorch.org/whl/cu124
+#   2.  pip install -r video_rag/requirements-app-gpu.txt
+# ffmpeg must also be installed on the computer (not with pip).
+
+# Retrieval (Person A / B)
+sentence-transformers
+faiss-cpu
+chromadb
+opencv-python-headless
+pillow
+pandas
+scikit-learn
+scipy
+matplotlib
+
+# Generation (Person C)
+transformers>=4.45
+accelerate
+rouge-score
+bert-score
+
+# Website
+streamlit>=1.40
+faster-whisper
+youtube-transcript-api
+yt-dlp
+
+# CUDA libraries that faster-whisper (Whisper on the GPU) needs
+nvidia-cublas-cu12; sys_platform != "darwin"
+nvidia-cudnn-cu12>=9,<10; sys_platform != "darwin"
+
+# Optional, only for GPUs with 4 GB of memory or less
+# bitsandbytes
+
+# Tests (optional)
+# pytest
