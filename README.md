@@ -30,7 +30,7 @@ You need Python 3.10 or newer and `ffmpeg`.
 # 1. get the code (the branch with all parts)
 git clone https://github.com/yaaxsso/YouTube-and-Podcast-transcript-RAG-system.git
 cd YouTube-and-Podcast-transcript-RAG-system
-git checkout "Gomana's-part"
+git checkout "streamlit-app"
 
 # 2. create an environment and install the packages
 python -m venv .venv
