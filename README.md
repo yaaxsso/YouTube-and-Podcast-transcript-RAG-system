@@ -43,6 +43,15 @@ brew install ffmpeg
 
 On Windows use `.venv\Scripts\activate`, and install ffmpeg from ffmpeg.org.
 
+### NVIDIA GPU (optional)
+
+If you have an NVIDIA graphics card (CUDA 12), use these commands **instead of** the `pip install` line above, in a fresh virtual environment:
+
+```bash
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install -r video_rag/requirements-app-gpu.txt
+```
+
 ## Run the website
 
 Always start it from the repository root:
@@ -86,7 +95,7 @@ The app works on **your own videos**. The team's 3 sample videos are hidden unle
 
 ## Where your data is stored
 
-Videos you add are saved in `video_rag/app_workspace/`. The app works on a copy of Person A's data there and never changes the teammates' original files. **Reset the workspace** (on the Add a video page) deletes your videos and makes a fresh copy.
+Videos you add are saved in `video_rag/app_workspace/`. The app works on a copy of Person A's data there and never changes the teammates' original files. **Reset the workspace** (on the Add a video page) deletes your videos and makes a fresh copy. If you see videos you did not add, use this button.
 
 Uploads can be up to 2 GB (set in `.streamlit/config.toml`).
 
@@ -102,7 +111,7 @@ The website tests use small stand-in models, so they need no downloads. Some of 
 
 | Problem | Fix |
 |---|---|
-| `Person A's data folder was not found` | You are on the wrong branch. Run `git checkout "Gomana's-part"`. |
+| `Person A's data folder was not found` | You are on the wrong branch. Run `git checkout "streamlit-app"`. |
 | `No module named ...` | Run `pip install -r video_rag/requirements-app.txt` again inside your virtual environment. |
 | `ffmpeg is needed to play this video format` | Install ffmpeg (`brew install ffmpeg`). |
 | YouTube link fails | YouTube may block your computer. Download the video yourself and use the file upload. |
