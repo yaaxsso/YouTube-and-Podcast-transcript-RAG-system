@@ -42,6 +42,8 @@ def render(team, S):
     if notice:
         st.success(f"Added '{notice['title']}': {notice['minutes']} minutes, {notice['chunks']} chunks"
                    + (f", {notice['key_frames']} key frames" if notice["key_frames"] else "") + ".")
+        if notice.get("note"):
+            st.warning(notice["note"])
         st.button("Ask questions about it", type="primary", on_click=core.go_to, args=("Ask",), key="add_go_ask")
         st.session_state["pending_scope"] = notice["video_id"]
 
@@ -54,11 +56,18 @@ def render(team, S):
         url = st.text_input("YouTube link", key="add_url", placeholder="https://www.youtube.com/watch?v=...")
         size_y = st.selectbox("Whisper model (only used when the video has no captions)", ["tiny", "base", "small"],
                               index=1, key="add_whisper_yt")
+        yt_visuals = st.checkbox("Also index the pictures (downloads a small version of the video with yt-dlp)",
+                                 value=team.visuals_on, disabled=not team.visuals_on, key="add_yt_visuals",
+                                 help="Needed if you want to ask about what is shown on screen and see key frames in the evidence.")
+        yt_captions = st.checkbox("Also describe each key frame in words (BLIP, slow, downloads a model)", value=False,
+                                  key="add_yt_captions", disabled=not yt_visuals,
+                                  help="Gives the model text about what is on screen. Good for trailers and slide-heavy videos.")
         st.caption("First the video's own captions are used (fast). If there are none, or YouTube blocks this computer, "
                    "the app tries the audio with yt-dlp and Whisper. If that fails too, download the video yourself and "
-                   "use the upload tab. Pictures are not indexed for YouTube links.")
+                   "use the upload tab. Adding the same link again replaces the old version.")
         if st.button("Process the link", type="primary", disabled=not url.strip(), key="add_url_go"):
-            run(team, lambda log: core.ingest_youtube(team, url.strip(), whisper_size=size_y, log=log))
+            run(team, lambda log: core.ingest_youtube(team, url.strip(), whisper_size=size_y,
+                                                      with_visuals=yt_visuals, with_captions=yt_captions, log=log))
 
     st.markdown("---")
     st.subheader("Videos in this session")

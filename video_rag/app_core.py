@@ -334,10 +334,28 @@ def load_nli(name: str):
     return pc.NLIGrounder(name)
 
 
+# A fuller answer style for the app. Person C's prompts v1 and v2 stay exactly as they are (they answer in 1 to 3 sentences).
+pc.PROMPTS.setdefault("explain", (
+    "You explain what a video says to a person who is new to the topic. You may only use the numbered evidence below "
+    "(transcript excerpts and, if present, short automatic descriptions of what is on screen).\n"
+    "Rules:\n"
+    "1. Use only facts written in the evidence. Do not add outside knowledge.\n"
+    "2. Ignore remarks that are not part of the question, like 'I don't understand'. Just answer the question simply.\n"
+    "3. Start with one sentence that answers directly. Then explain in plain words, step by step, in 4 to 6 sentences "
+    "in total. Use the examples from the evidence if there are any.\n"
+    "4. End every sentence with the number of the evidence that supports it, like [1] or [2].\n"
+    "5. Never write times or timestamps.\n"
+    f"6. If the evidence does not answer the question, reply exactly: {pc.NOT_FOUND_TEXT}"))
+
+ANSWER_STYLES = {"Short (1 to 3 sentences)": None, "Detailed explanation (slower)": "explain"}
+
+
 def make_config(settings: dict) -> "pc.CConfig":
+    explain = settings["prompt_version"] == "explain"
     return dataclasses.replace(pc.CConfig(), prompt_version=settings["prompt_version"],
                                temperature=settings["temperature"], top_k=settings["top_k"],
-                               max_moments=settings["max_moments"])
+                               max_moments=settings["max_moments"],
+                               max_new_tokens=350 if explain else pc.CConfig().max_new_tokens)
 
 
 def get_answerer(team, settings: dict):
@@ -363,7 +381,12 @@ def get_answerer(team, settings: dict):
 
 
 def make_agent(team, answerer, settings: dict):
-    return pc.VideoAgent(answerer, read_window=team.ns["transcript_text_at"], config=answerer.cfg)
+    agent = pc.VideoAgent(answerer, read_window=team.ns["transcript_text_at"], config=answerer.cfg)
+    if settings.get("fast_plan", True):
+        # Person C's planner asks the language model to write a JSON plan: on a CPU that alone takes a minute or more.
+        # The rule-based router (also Person C's code) splits multi-part questions and spots picture questions instantly.
+        agent.plan = lambda question: (agent.rule_plan(question), "rules")
+    return agent
 
 
 # =============================================================================================
@@ -550,7 +573,28 @@ def _save_youtube_transcript(team, vid: str, segments: list):
     return data_
 
 
-def ingest_youtube(team, url: str, *, whisper_size="base", log=print):
+def download_youtube_video(vid: str, log=print):
+    """Small (up to 480p) mp4 for the key frames. Raises RuntimeError if it cannot (YouTube may block this computer)."""
+    out_dir = WS_DATA / "media"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / f"{vid}.mp4"
+    if target.exists():
+        return target
+    log("Downloading the video itself (small version) so the pictures can be indexed ...")
+    try:
+        res = subprocess.run(["yt-dlp", "-f", "best[height<=480][ext=mp4]/best[height<=480]/best", "--no-playlist",
+                              "-o", str(out_dir / f"{vid}.%(ext)s"), f"https://www.youtube.com/watch?v={vid}"],
+                             capture_output=True, text=True)
+    except FileNotFoundError:
+        raise RuntimeError("yt-dlp is not installed (run: pip install yt-dlp), so the pictures were skipped.")
+    found = sorted(out_dir.glob(f"{vid}.*"))
+    if res.returncode != 0 or not found:
+        raise RuntimeError("Could not download the video, so the pictures were skipped. Download it yourself and use "
+                           "the upload tab. " + res.stderr[-200:])
+    return found[0]
+
+
+def ingest_youtube(team, url: str, *, whisper_size="base", with_visuals=False, with_captions=False, log=print):
     """Option 1: the video's own captions. Option 2 (if there are none or YouTube blocks us): audio + Whisper."""
     vid = youtube_id(url)
     try:
@@ -582,4 +626,15 @@ def ingest_youtube(team, url: str, *, whisper_size="base", log=print):
         tmp = ns["transcribe_file"](audio)
         (ws_dir("transcripts") / f"{tmp['video_id']}.json").unlink(missing_ok=True)
         data_ = _save_youtube_transcript(team, vid, tmp["segments"])
-    return _chunk_and_index(team, vid, data_, None, with_visuals=False, with_captions=False, log=log)
+    media, note = None, None
+    if with_visuals and team.visuals_on:
+        try:
+            media = download_youtube_video(vid, log)
+        except RuntimeError as e:
+            note = str(e)
+            log(note)
+    result = _chunk_and_index(team, vid, data_, media, with_visuals=media is not None,
+                              with_captions=with_captions, log=log)
+    if note:
+        result["note"] = note
+    return result

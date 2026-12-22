@@ -60,15 +60,22 @@ def sidebar_settings() -> dict:
                                "from the evidence, so it needs no download and is instant (good for testing the site).")
         use_nli = st.checkbox("Check that every sentence is supported (NLI model)", key="use_nli",
                               value=False, help="Downloads a small model the first time.")
-        prompt_version = st.selectbox("Prompt", ["v2", "v1"], key="prompt_version",
-                                      help="v2 has stricter rules (Person C chose it on the development questions).")
+        style = st.selectbox("Answer style", ["Short (v2, Person C's choice)", "Short (v1)", "Detailed explanation (slower)"],
+                            key="answer_style", index=2,
+                            help="Short: 1 to 3 sentences with citations. Detailed: 4 to 6 sentences that explain the answer "
+                                  "step by step in simple words (it takes longer to write).")
+        prompt_version = {"Short (v2, Person C's choice)": "v2", "Short (v1)": "v1",
+                          "Detailed explanation (slower)": "explain"}[style]
         temperature = st.select_slider("Temperature", [0.0, 0.3], value=0.0, key="temperature",
                                        help="0 gives the same answer every time.")
-        top_k = st.slider("Moments per search", 1, 5, 3, key="top_k")
+        fast_plan = st.checkbox("Fast agent planner (rules instead of the language model)", value=True, key="fast_plan",
+                    help="The agent plans with Person C's rule-based router instead of asking the language model "
+                        "to write a plan. Much faster on a CPU. Untick for the full LLM planner.")
+        top_k = st.slider("Moments per search", 1, 5, 5, key="top_k")
         max_moments = st.slider("Moments given to the model", 1, 5, 5, key="max_moments")
     return {"page": page, "engine": engine, "use_nli": use_nli, "prompt_version": prompt_version,
             "temperature": temperature, "top_k": top_k, "max_moments": max_moments,
-            "include_samples": include_samples}
+            "include_samples": include_samples, "fast_plan": fast_plan}
 
 
 def main():

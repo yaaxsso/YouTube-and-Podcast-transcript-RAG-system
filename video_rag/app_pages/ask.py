@@ -13,6 +13,8 @@ def render(team, S):
     notice = core.pop_add_notice()
     if notice:
         st.success(f"'{notice['title']}' is ready ({notice['minutes']} min, {notice['chunks']} chunks). Ask your question below.")
+        if notice.get("note"):
+            st.warning(notice["note"])
 
     vids = core.list_videos(team, active_only=True)
     if not vids:
